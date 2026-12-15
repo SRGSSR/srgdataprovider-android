@@ -1,5 +1,5 @@
 object Config {
-    const val compileSdk = 35
+    const val compileSdk = 37
     const val targetSdk = 34
     const val minSdk = 21
 

@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
 }
 
 android {
@@ -11,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "ch.srgssr.dataprovider.demo"
-        minSdk = Config.minSdk
+        minSdk = 23 // androidx.activity 1.13+ requires API 23; published libraries keep Config.minSdk
         targetSdk = Config.targetSdk
         versionCode = 1
         versionName = "4.0.0"

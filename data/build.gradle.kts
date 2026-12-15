@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
     `maven-publish`
 }
@@ -61,7 +60,7 @@ dependencies {
     api(libs.kotlinx.serialization.json)
 
     testRuntimeOnly(libs.robolectric)
-    testImplementation(libs.kotlin.test)
+    testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.androidx.test.ext.junit)
 }
 
