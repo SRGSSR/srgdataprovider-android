@@ -15,10 +15,14 @@ class NextUrlPagingSource<Value : Any>(
     private val nextCall: suspend (next: String) -> ListResult<Value>?
 ) : PagingSource<String, Value>() {
 
+    /**
+     * Always refresh from the first page.
+     *
+     * Pages never have a previous key, so a refresh can't load the pages before the one it starts from.
+     * Starting anywhere else than the first page would make the first items of the list unreachable.
+     */
     override fun getRefreshKey(state: PagingState<String, Value>): String? {
-        return state.anchorPosition?.let { anchorPosition ->
-            state.closestPageToPosition(anchorPosition)?.nextKey
-        }
+        return null
     }
 
     override suspend fun load(params: LoadParams<String>): LoadResult<String, Value> {
