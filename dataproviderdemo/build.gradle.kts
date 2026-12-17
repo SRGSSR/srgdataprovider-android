@@ -2,16 +2,21 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "ch.srgssr.dataprovider.demo"
-    compileSdk = Config.compileSdk
+    compileSdk {
+        // Compose 1.13 requires compiling against API 37.1
+        version = release(Config.compileSdk) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "ch.srgssr.dataprovider.demo"
-        minSdk = Config.minSdk
+        minSdk = 24 // Compose Material 3 1.5 requires API 24; published libraries keep Config.minSdk
         targetSdk = Config.targetSdk
         versionCode = 1
         versionName = "4.0.0"
@@ -34,6 +39,7 @@ android {
     }
 
     buildFeatures {
+        compose = true
         resValues = false
         shaders = false
     }
@@ -61,7 +67,13 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":dataprovider-retrofit"))
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.lifecycle.runtime)
+    implementation(project(":dataprovider-paging"))
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.paging.compose)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }

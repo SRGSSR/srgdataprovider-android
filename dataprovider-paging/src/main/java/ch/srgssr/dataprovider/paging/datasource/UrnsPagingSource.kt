@@ -17,10 +17,14 @@ class UrnsPagingSource<Value : Any>(
 ) : PagingSource<Int, Value>() {
     private val dataCount: Int = urns.size
 
+    /**
+     * Always refresh from the first page.
+     *
+     * Pages never have a previous key, so a refresh can't load the pages before the one it starts from.
+     * Starting anywhere else than the first page would make the first items of the list unreachable.
+     */
     override fun getRefreshKey(state: PagingState<Int, Value>): Int? {
-        return state.anchorPosition?.let { anchorPosition ->
-            state.closestPageToPosition(anchorPosition)?.nextKey
-        }
+        return null
     }
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Value> {
