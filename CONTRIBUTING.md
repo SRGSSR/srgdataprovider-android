@@ -34,7 +34,13 @@ Templates are available when you want to contribute:
 
 ## Code conventions
 
-We currently have no formal code conventions, but we try to keep our codebase consistent. In general, having a look at the code itself should be enough for you to discover how you should write your changes.
+We try to keep our codebase consistent. In general, having a look at the code itself should be enough for you to discover how you should write your changes.
+
+Code style is checked by [detekt](https://detekt.dev), with the rules in `config/detekt.yml`. The first build installs a Git pre-commit hook that runs it before each commit. Before you open a pull request, make sure these commands pass, as they also run on every pull request:
+
+* `./gradlew detekt`
+* `./gradlew lintDebug`
+* `./gradlew testDebug`
 
 ## Code review
 

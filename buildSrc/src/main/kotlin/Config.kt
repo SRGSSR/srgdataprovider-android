@@ -4,8 +4,8 @@ object Config {
     const val minSdk = 21
 
     private const val major = 0
-    private const val minor = 15
-    private const val patch = 1
+    private const val minor = 16
+    private const val patch = 0
     const val versionName = "$major.$minor.$patch"
 
     const val mavenGroup = "ch.srg.data.provider"
